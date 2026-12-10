@@ -41,7 +41,13 @@ const portfolio = [
     opportunities: ["Figura para campañas", "Clínicas", "Contenido", "Documental"],
     metrics: [["1,73 M", "visualizaciones en Instagram"], ["+187,7 %", "crecimiento en visualizaciones"]],
     note: "Instagram · enero a noviembre de 2026.",
-    gallery: [["erika.jpg", "Erika Alarcón en movimiento"], ["erika-2.jpg", "Erika Alarcón"]]
+    gallery: [
+      ["galerías/erika/erika01.png", "Erika Alarcón, foto 1"],
+      ["galerías/erika/erika02.png", "Erika Alarcón, foto 2"],
+      ["galerías/erika/erika03.png", "Erika Alarcón, foto 3"],
+      ["galerías/erika/erika04.png", "Erika Alarcón, foto 4"],
+      ["galerías/erika/erika05.jpg", "Erika Alarcón, foto 5"]
+    ]
   },
   {
     id: "nacional", name: "Club Nacional", category: "Fútbol",

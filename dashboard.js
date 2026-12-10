@@ -37,7 +37,7 @@ function openProject(project) {
   const metrics = project.metrics?.map(([value, label]) => `
     <div><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join("");
   const gallery = project.gallery?.filter(([file]) => file !== project.cover).map(([file, caption]) => `
-    <figure><img src="media/${encodeURIComponent(file)}" alt="${escapeHtml(caption)}" loading="lazy"></figure>`).join("");
+    <figure><img src="media/${file.split("/").map(encodeURIComponent).join("/")}" alt="${escapeHtml(caption)}" loading="lazy"></figure>`).join("");
   projectContent.innerHTML = `
     <div class="detail-body detail-${project.id}">
       <div class="detail-intro">
@@ -58,8 +58,8 @@ function openProject(project) {
         <div><dt>Potencial de crecimiento</dt><dd>${escapeHtml(project.growth)}</dd></div>
       </dl>` : ""}
       ${tags ? `<section class="detail-section"><h3>Oportunidades para marcas</h3><ul class="tags">${tags}</ul></section>` : ""}
-      ${gallery ? `<section class="detail-section"><h3>Galería</h3><div class="gallery">${gallery}</div></section>` : ""}
       ${tags ? `<a class="detail-contact" href="mailto:start@lxve.agency?subject=${encodeURIComponent("LXVE | " + project.name)}">Consultar por esta plataforma <span aria-hidden="true">↗</span></a>` : ""}
+      ${gallery ? `<section class="detail-section"><h3>Galería</h3><div class="gallery">${gallery}</div></section>` : ""}
     </div>`;
   dialog.showModal();
   dialog.scrollTop = 0;
