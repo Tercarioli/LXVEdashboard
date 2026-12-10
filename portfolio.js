@@ -1,43 +1,46 @@
 const portfolio = [
   {
     id: "ironman", name: "IRONMAN", category: "Triatlón",
+    cover: "IRONMAN.jpg", alt: "Llegada de una competencia IRONMAN",
     hook: "Tres disciplinas. Una cita internacional.",
     description: "La primera edición del IRONMAN 70.3 en Asunción combina la competencia de triatlón con una Expo y un Business Summit.",
     audience: "Triatletas, acompañantes y comunidad de resistencia.",
     growth: "Llegada de atletas internacionales y activaciones durante varios días.",
     opportunities: ["Sponsorships", "Experiencias en la Expo", "Activaciones de carrera", "Contenido deportivo"],
     metrics: [["Más de 2.700", "atletas proyectados entre el 70.3 y el 5150"], ["Más de 25", "países proyectados"], ["Julio 2027", "primera edición en Asunción"]],
-    note: "Proyecciones de la propuesta de sponsorship 2027 de Rebelocity."
+    note: "Proyecciones de la propuesta de sponsorship 2027 de Rebelocity.",
+    gallery: [["IRONMAN.jpg", "Llegada de una competencia IRONMAN"]]
   },
   {
     id: "remo", name: "Remo", category: "Deporte y comunidad",
-    cover: "remo.jpg", alt: "Imagen conceptual LXVE de una cabra remando",
+    cover: "REMO.webp", alt: "Remero celebrando sobre el agua",
     hook: "De la regata a la vida en la Bahía.",
     description: "Una plataforma para acercar el remo a nuevas comunidades y crear experiencias en torno al agua y la Bahía de Asunción.",
     audience: "Clubes, atletas, familias, estudiantes y equipos de empresas.",
     growth: "Ligas recurrentes y formatos indoor que amplían la participación.",
     opportunities: ["Ligas universitarias", "Ligas empresariales", "Sunsets", "Campeonatos indoor"],
-    gallery: [["remo.jpg", "Dirección visual LXVE para remo"]]
+    gallery: [["REMO.webp", "Remo en competencia"]]
   },
   {
     id: "copakart", name: "CopaKart", category: "Automovilismo",
-    cover: "copakart.jpg", alt: "Imagen conceptual LXVE de una cabra en un kart",
+    cover: "KARTING.jpg", alt: "Pilotos de karting en pista",
     hook: "Una marca puede ser parte de cada largada.",
     description: "Un campeonato de karting que reúne a pilotos y acompañantes en pista, con oportunidades de marca a lo largo de la temporada.",
     audience: "Pilotos, equipos, familias y aficionados al motor.",
     growth: "Experiencias y contenido que mantienen el vínculo entre fechas.",
     opportunities: ["Experiencias", "Promociones", "Campeonatos", "Sponsorships", "Contenido"],
-    gallery: [["copakart.jpg", "Dirección visual LXVE para CopaKart"]]
+    gallery: [["KARTING.jpg", "Karting en pista"]]
   },
   {
     id: "erika", name: "Erika Alarcón", category: "Patinaje artístico",
     cover: "erika.jpg", alt: "Erika Alarcón patinando en una fotografía en blanco y negro",
-    hook: "Una atleta paraguaya con historia para contar.",
-    description: "La trayectoria de Erika conecta el alto rendimiento con la expresión artística. Su historia puede tomar forma en campañas, encuentros y formatos audiovisuales.",
-    audience: "Comunidad del patinaje, público deportivo y familias.",
-    growth: "Clínicas, series de contenido y formatos documentales.",
+    hook: "Alto rendimiento, arte y movimiento.",
+    description: "Subcampeona mundial de Solo Dance en 2025 y triple campeona panamericana, Erika conecta el alto rendimiento con la expresión artística. Su trayectoria abre oportunidades para marcas de deporte, bienestar, diseño y cultura.",
+    audience: "El 83,3 % de su audiencia de Instagram está en Paraguay y Argentina. El 68,6 % son mujeres.",
+    growth: "Del entrenamiento y la competencia a historias sobre movimiento, creatividad y bienestar.",
     opportunities: ["Figura para campañas", "Clínicas", "Contenido", "Documental"],
-    metrics: [["Subcampeona", "mundial 2025"], ["Triple campeona", "panamericana"], ["Campeona", "ODESUR 2026"]],
+    metrics: [["1,73 M", "visualizaciones en Instagram"], ["+187,7 %", "crecimiento en visualizaciones"]],
+    note: "Instagram · enero a noviembre de 2026.",
     gallery: [["erika.jpg", "Erika Alarcón en movimiento"], ["erika-2.jpg", "Erika Alarcón"]]
   },
   {

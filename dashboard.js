@@ -8,55 +8,58 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function artwork(project) {
+function artwork(project, decorative = false) {
   if (project.cover) {
-    return `<img class="cover" src="media/${encodeURIComponent(project.cover)}" alt="${escapeHtml(project.alt)}">`;
+    return `<img class="cover" src="media/${encodeURIComponent(project.cover)}" alt="${decorative ? "" : escapeHtml(project.alt)}">`;
   }
-  return `<div class="graphic" aria-hidden="true"><span>${project.id === "ironman" ? "70.3" : "90"}</span></div>`;
+  return `<span class="graphic" aria-hidden="true">${escapeHtml(project.name)}</span>`;
 }
 
-document.querySelector("#portfolio-count").textContent = `${portfolio.length} plataformas`;
 cards.innerHTML = portfolio.map(project => `
-  <button type="button" class="card card-${project.id}" data-project="${project.id}" aria-haspopup="dialog">
-    ${artwork(project)}
-    <span class="card-shade"></span>
-    <span class="card-arrow" aria-hidden="true">↗</span>
+  <button type="button" class="card card-${project.id}" data-project="${project.id}" aria-haspopup="dialog" aria-labelledby="card-title-${project.id}">
+    <span class="card-media">
+      ${artwork(project, true)}
+    </span>
     <span class="card-caption">
       <span class="category">${escapeHtml(project.category)}</span>
-      <strong>${escapeHtml(project.name)}</strong>
+      <strong id="card-title-${project.id}">${escapeHtml(project.name)}</strong>
       ${project.hook ? `<span class="card-hook">${escapeHtml(project.hook)}</span>` : ""}
+      ${project.audience ? `<span class="card-insight"><span class="card-insight-content">
+        <span class="card-offers">${escapeHtml(project.opportunities.slice(0, 3).join(" · "))}</span>
+        <span><b>Audiencia</b>${escapeHtml(project.audience)}</span>
+        <span><b>Potencial</b>${escapeHtml(project.growth)}</span>
+      </span></span>` : ""}
     </span>
-    ${project.audience ? `<span class="card-insight">
-      <span class="category">${escapeHtml(project.category)}</span>
-      <strong>${escapeHtml(project.name)}</strong>
-      <span class="hover-offers">${escapeHtml(project.opportunities.join(" · "))}</span>
-      <span><b>Audiencia</b> ${escapeHtml(project.audience)}</span>
-      <span><b>Potencial</b> ${escapeHtml(project.growth)}</span>
-      <span class="open-label">Ver ficha ↗</span>
-    </span>` : ""}
   </button>`).join("");
 
 function openProject(project) {
   const tags = project.opportunities?.map(label => `<li>${escapeHtml(label)}</li>`).join("");
   const metrics = project.metrics?.map(([value, label]) => `
     <div><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join("");
-  const gallery = project.gallery?.map(([file, caption]) => `
-    <figure><img src="media/${encodeURIComponent(file)}" alt="${escapeHtml(caption)}"><figcaption>${escapeHtml(caption)}</figcaption></figure>`).join("");
+  const gallery = project.gallery?.filter(([file]) => file !== project.cover).map(([file, caption]) => `
+    <figure><img src="media/${encodeURIComponent(file)}" alt="${escapeHtml(caption)}" loading="lazy"></figure>`).join("");
   projectContent.innerHTML = `
-    <div class="detail-cover card-${project.id}">${artwork(project)}</div>
-    <div class="detail-body">
-      <span class="category">${escapeHtml(project.category)}</span>
-      <h2 id="project-title">${escapeHtml(project.name)}</h2>
-      <p class="description">${escapeHtml(project.description)}</p>
+    <div class="detail-body detail-${project.id}">
+      <div class="detail-intro">
+        <div>
+          <span class="category">${escapeHtml(project.category)}</span>
+          <h2 id="project-title">${escapeHtml(project.name)}</h2>
+          <p class="description">${escapeHtml(project.description)}</p>
+        </div>
+        ${project.cover ? `<div class="detail-cover card-${project.id}">${artwork(project)}</div>` : ""}
+      </div>
+      ${metrics ? `<section class="detail-section">
+        <h3>${project.id === "erika" ? "Alcance digital" : "Cifras clave"}</h3>
+        <div class="metrics">${metrics}</div>
+        ${project.note ? `<p class="source-note">${escapeHtml(project.note)}</p>` : ""}
+      </section>` : ""}
       ${project.audience ? `<dl class="detail-facts">
         <div><dt>Audiencia</dt><dd>${escapeHtml(project.audience)}</dd></div>
         <div><dt>Potencial de crecimiento</dt><dd>${escapeHtml(project.growth)}</dd></div>
       </dl>` : ""}
-      ${metrics ? `<div class="metrics">${metrics}</div>` : ""}
-      ${project.note ? `<p class="source-note">${escapeHtml(project.note)}</p>` : ""}
       ${tags ? `<section class="detail-section"><h3>Oportunidades para marcas</h3><ul class="tags">${tags}</ul></section>` : ""}
       ${gallery ? `<section class="detail-section"><h3>Galería</h3><div class="gallery">${gallery}</div></section>` : ""}
-      ${tags ? `<a class="detail-contact" href="mailto:start@lxve.com?subject=${encodeURIComponent("LXVE | " + project.name)}">Consultar por esta plataforma ↗</a>` : ""}
+      ${tags ? `<a class="detail-contact" href="mailto:start@lxve.agency?subject=${encodeURIComponent("LXVE | " + project.name)}">Consultar por esta plataforma <span aria-hidden="true">↗</span></a>` : ""}
     </div>`;
   dialog.showModal();
   dialog.scrollTop = 0;
