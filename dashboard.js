@@ -73,3 +73,26 @@ cards.addEventListener("click", event => {
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
+
+const texture = document.querySelector(".dashboard-texture");
+const cursorEffects = window.matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
+let textureFrame;
+
+function dimTexture() {
+  cancelAnimationFrame(textureFrame);
+  texture.style.removeProperty("--texture-active");
+}
+
+window.addEventListener("pointermove", event => {
+  if (event.pointerType === "touch" || !cursorEffects.matches || dialog.open) return;
+  cancelAnimationFrame(textureFrame);
+  textureFrame = requestAnimationFrame(() => {
+    texture.style.setProperty("--pointer-x", `${event.clientX}px`);
+    texture.style.setProperty("--pointer-y", `${event.clientY}px`);
+    texture.style.setProperty("--texture-active", "1");
+  });
+}, { passive: true });
+
+document.documentElement.addEventListener("pointerleave", dimTexture);
+window.addEventListener("blur", dimTexture);
+cursorEffects.addEventListener("change", dimTexture);

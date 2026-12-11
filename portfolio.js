@@ -60,7 +60,14 @@ const portfolio = [
     gallery: [["nacional.jpg", "Club Nacional"]]
   },
   {
-    id: "90", name: "90", category: "Ficha en preparación",
-    description: "La ficha comercial de 90 está en preparación."
+    id: "90", name: "90", category: "Fútbol y contenido",
+    cover: "proyecto-90.jpg", alt: "Marca 90 en blanco sobre una textura negra",
+    hook: "Las historias de los clubes, en 90 segundos.",
+    description: "90 cuenta las historias de los clubes de fútbol de América Latina con archivo y narrativa cinematográfica. El proyecto propone un piloto regional de 20 cápsulas de 90 segundos, con YouTube como canal principal y distribución en Instagram y TikTok.",
+    audience: "Hinchas de clubes latinoamericanos y nuevas generaciones que descubren su historia en plataformas digitales.",
+    growth: "El piloto busca validar el formato y abrir paso a documentales de 90 minutos por club, con una mitad dedicada a su historia y otra a su presente.",
+    opportunities: ["Patrocinio del piloto", "Alianzas de distribución", "Documentales por club"],
+    metrics: [["20", "cápsulas previstas"], ["90 s", "por cápsula"], ["90 min", "por documental a futuro"]],
+    note: "Formatos previstos en la hoja de ruta del proyecto."
   }
 ];
