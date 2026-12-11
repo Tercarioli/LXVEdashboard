@@ -96,3 +96,36 @@ window.addEventListener("pointermove", event => {
 document.documentElement.addEventListener("pointerleave", dimTexture);
 window.addEventListener("blur", dimTexture);
 cursorEffects.addEventListener("change", dimTexture);
+
+if (window.gsap) {
+  gsap.matchMedia().add("(hover: hover) and (prefers-reduced-motion: no-preference)", () => {
+    const interactionEvents = ["pointerenter", "pointerleave", "focus", "blur"];
+    const cleanup = Array.from(cards.querySelectorAll(".card:has(.card-insight)"), card => {
+      const photo = card.querySelector(".card-media > *");
+      const insight = card.querySelector(".card-insight");
+      const content = insight.querySelector(".card-insight-content");
+      card.classList.add("card-gsap");
+
+      const motion = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } })
+        .to(photo, { y: -10, duration: 0.32 }, 0)
+        .fromTo(insight, { "--insight-size": "0fr" }, { "--insight-size": "1fr", duration: 0.34 }, 0)
+        .fromTo(content, { y: 6 }, { y: 0, duration: 0.25 }, 0.07)
+        .fromTo(insight, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 0.07);
+
+      function updateMotion() {
+        if (card.matches(":hover, :focus-visible")) motion.play();
+        else motion.reverse();
+      }
+
+      for (const event of interactionEvents) card.addEventListener(event, updateMotion);
+      updateMotion();
+
+      return () => {
+        for (const event of interactionEvents) card.removeEventListener(event, updateMotion);
+        card.classList.remove("card-gsap");
+      };
+    });
+
+    return () => cleanup.forEach(removeListeners => removeListeners());
+  });
+}
