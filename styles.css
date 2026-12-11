@@ -58,30 +58,44 @@ a { color: inherit; text-underline-offset: .28em; }
 .card {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   min-width: 0;
-  padding: 0 0 114px;
+  min-height: 290px;
+  aspect-ratio: 20 / 21;
+  padding: 0;
   text-align: left;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--panel);
   cursor: pointer;
   transition: border-color .2s ease;
 }
-.card-media { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #191919; }
+.card-media {
+  position: absolute;
+  inset: 7px 7px 68px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #191919;
+}
 .cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card-media .cover { transition: transform .22s ease; }
 .card-erika .cover { object-position: 50% 43%; }
 .card-nacional .cover { object-position: 55% 35%; }
-.card-caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; min-height: 114px; padding: 15px 18px; background: var(--panel); }
+.card-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 68px;
+  padding: 16px 20px;
+  background: var(--panel);
+}
 .category { color: var(--muted); font-size: .73rem; line-height: 1.25; }
 .card-caption strong { font: 400 clamp(1.75rem, 3vw, 2.65rem)/1 var(--display); letter-spacing: -.04em; }
 .card-hook { color: var(--muted); font-size: .8rem; line-height: 1.35; }
 .card-insight {
   display: grid;
   grid-template-rows: 0fr;
-  margin-top: -7px;
   visibility: hidden;
   opacity: 0;
   transition: grid-template-rows .22s ease, opacity .16s ease, visibility .22s;
@@ -95,14 +109,14 @@ a { color: inherit; text-underline-offset: .28em; }
   min-height: 0;
   overflow: hidden;
 }
-.card-offers { margin-top: 13px; }
+.card-insight-content > .category { margin-top: 12px; }
 .card-offers { color: var(--paper); font-weight: 600; }
 .card-insight b { display: block; color: var(--lime); font-weight: 500; margin-bottom: 2px; }
 .card:is(:hover, :focus-visible) { border-color: #707767; }
-.card:focus-visible .card-media .cover { transform: translateY(-5px) scale(1.035); }
+.card:focus-visible .card-media .cover { transform: translateY(-10px); }
 .card:focus-visible .card-insight { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
 @media (hover: hover) {
-  .card:hover .card-media .cover { transform: translateY(-5px) scale(1.035); }
+  .card:hover .card-media .cover { transform: translateY(-10px); }
   .card:hover .card-insight { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
 }
 .graphic {
@@ -204,7 +218,6 @@ dialog::backdrop { background: #000c; }
 @media (max-width: 1000px) {
   .wrap { width: calc(100% - 56px); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card-media { aspect-ratio: 16 / 10; min-height: 155px; }
 }
 @media (max-width: 580px) {
   .wrap { width: calc(100% - 32px); }

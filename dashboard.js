@@ -21,10 +21,10 @@ cards.innerHTML = portfolio.map(project => `
       ${artwork(project, true)}
     </span>
     <span class="card-caption">
-      <span class="category">${escapeHtml(project.category)}</span>
       <strong id="card-title-${project.id}">${escapeHtml(project.name)}</strong>
-      ${project.hook ? `<span class="card-hook">${escapeHtml(project.hook)}</span>` : ""}
       ${project.audience ? `<span class="card-insight"><span class="card-insight-content">
+        <span class="category">${escapeHtml(project.category)}</span>
+        ${project.hook ? `<span class="card-hook">${escapeHtml(project.hook)}</span>` : ""}
         <span class="card-offers">${escapeHtml(project.opportunities.slice(0, 3).join(" · "))}</span>
         <span><b>Audiencia</b>${escapeHtml(project.audience)}</span>
         <span><b>Potencial</b>${escapeHtml(project.growth)}</span>
